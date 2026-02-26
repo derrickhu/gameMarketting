@@ -1,0 +1,30 @@
+# ============================
+# 小游戏 AI 策划案生成工具 配置
+# ============================
+
+llm:
+  # 大模型配置（OpenAI 兼容接口）
+  # DeepSeek: base_url: https://api.deepseek.com  model: deepseek-chat
+  # 通义千问: base_url: https://dashscope.aliyuncs.com/compatible-mode/v1  model: qwen-plus
+  # 智谱GLM: base_url: https://open.bigmodel.cn/api/paas/v4  model: glm-4-flash
+  base_url: "https://api.deepseek.com"
+  api_key: "sk-your-api-key-here"  # 请替换为实际 API Key
+  model: "deepseek-chat"
+  temperature: 0.7
+  max_tokens: 128000
+
+crawler:
+  # 请求配置
+  request_delay: 2        # 请求间隔（秒）
+  max_retries: 3           # 最大重试次数
+  timeout: 30              # 请求超时（秒）
+  cache_hours: 24          # 数据缓存有效期（小时）
+  # 数据源开关
+  sources:
+    xigua: true            # 西瓜数据（微信小游戏）
+    taptap: true           # TapTap（热门榜+热卖/收入榜）
+    qimai: false           # 七麦数据（需 playwright，默认关闭）
+
+output:
+  dir: "output"            # 输出目录
+  format: "markdown"       # 输出格式

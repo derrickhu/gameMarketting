@@ -1,0 +1,33 @@
+---
+title: "{{ title }}"
+date: "{{ date }}"
+type: "market_analysis"
+---
+
+# {{ title }}
+
+> 生成时间：{{ date }}
+> 覆盖平台：{{ platforms }}
+> 数据来源：{{ data_sources }} | 样本量：{{ game_count }} 款游戏（近 7 天聚合）
+
+---
+
+## 原始榜单数据摘要
+
+{{ raw_data_summary }}
+
+---
+
+## AI 市场分析
+
+{{ analysis }}
+
+---
+
+> 本报告由 **小游戏 AI 策划案生成工具** 自动生成
+> LLM 模型：{{ model }} | Token 用量：{{ token_usage }}
+>
+> **下一步：** 阅读报告后，使用以下命令生成完整策划案：
+> ```
+> python main.py generate --report "{{ filepath }}" --track "你选定的赛道" --platform "目标平台" --target "目标用户" --monetization "变现模式"
+> ```
